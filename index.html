@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11162b" />
+    <meta
+      name="description"
+      content="A beautiful live weather forecast, wherever you are. Powered by Open-Meteo."
+    />
+    <title>Skycast — Weather Forecast</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Skycast home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>skycast</span>
+        </a>
+        <div class="topbar-actions">
+          <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+          <button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit" aria-pressed="false">
+            <span class="unit-option is-active" data-unit="c">°C</span>
+            <span class="unit-divider">/</span>
+            <span class="unit-option" data-unit="f">°F</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="search-section" aria-label="Find a city">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-sparkle" aria-hidden="true">✦</span> YOUR LITTLE WEATHER COMPANION</p>
+          <h1>A little sunshine,<br />wherever you are.</h1>
+          <p class="hero-note">A little sunshine, a rainy afternoon, whatever the sky brings — your forecast is just a search away.</p>
+        </div>
+        <div class="search-tools">
+          <form class="search-form" id="search-form">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+            <label class="sr-only" for="city-input">Search city</label>
+            <input
+              id="city-input"
+              name="city"
+              type="search"
+              placeholder="Search a city or town..."
+              autocomplete="off"
+              required
+            />
+            <button class="location-button" id="location-button" type="button" aria-label="Use my current location" title="Use my current location">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2"></circle>
+                <path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3"></path>
+                <circle cx="12" cy="12" r="8"></circle>
+              </svg>
+            </button>
+            <button class="search-button" type="submit">Explore <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="quick-searches" aria-label="Popular cities">
+            <span class="quick-label">POPULAR</span>
+            <button class="city-chip" type="button" data-city="London">London</button>
+            <button class="city-chip" type="button" data-city="Tokyo">Tokyo</button>
+            <button class="city-chip" type="button" data-city="Karachi">Karachi</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+
+      <section class="weather-layout" id="weather-content" aria-live="polite">
+        <article class="current-card panel">
+          <div class="current-heading">
+            <div>
+              <p class="eyebrow">CURRENT WEATHER</p>
+              <h2 id="location-name">Loading...</h2>
+              <p class="date-line" id="current-date"></p>
+            </div>
+            <div class="weather-scene" id="current-icon" aria-hidden="true">
+              <span class="scene-halo"></span>
+              <span class="scene-sun"></span>
+              <span class="scene-cloud scene-cloud-back"></span>
+              <span class="scene-cloud scene-cloud-front"></span>
+              <span class="scene-rain"><i></i><i></i><i></i><i></i></span>
+              <span class="scene-lightning"></span>
+              <span class="scene-snow"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="scene-fog"><i></i><i></i><i></i></span>
+              <span class="scene-sparkles"><i>✦</i><i>✦</i><i>·</i></span>
+            </div>
+          </div>
+          <div class="current-summary">
+            <div class="temperature" id="current-temperature">--<span>°</span></div>
+            <div class="condition-block">
+              <p class="condition" id="current-condition">Getting the latest...</p>
+              <p class="feels-like">Feels like <span id="feels-like">--°</span></p>
+            </div>
+          </div>
+          <div class="current-footer">
+            <span><span class="footer-icon">↗</span> H:<strong id="today-high">--°</strong></span>
+            <span><span class="footer-icon low-icon">↘</span> L:<strong id="today-low">--°</strong></span>
+            <span class="sun-times"><span aria-hidden="true">◷</span> <span id="sunrise">--:--</span> <span class="sun-separator">·</span> <span id="sunset">--:--</span></span>
+          </div>
+        </article>
+
+        <article class="details-card panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RIGHT NOW</p>
+              <h2>Weather details</h2>
+            </div>
+            <span class="detail-decoration" aria-hidden="true">✳</span>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-icon humidity-icon" aria-hidden="true">◌</span>
+              <div><p>Humidity</p><strong id="humidity">--%</strong></div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon wind-icon" aria-hidden="true">〰</span>
+              <div><p>Wind speed</p><strong id="wind-speed">-- km/h</strong></div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon rain-icon" aria-hidden="true">⌁</span>
+              <div><p>Rain chance</p><strong id="rain-chance">--%</strong></div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon uv-icon" aria-hidden="true">☼</span>
+              <div><p>UV index</p><strong id="uv-index">--</strong></div>
+            </div>
+          </div>
+          <p class="data-credit">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p>
+        </article>
+
+        <article class="hourly-card panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE NEXT FEW HOURS</p>
+              <h2>Hourly forecast</h2>
+            </div>
+            <span class="section-note">Next 8 hours</span>
+          </div>
+          <div class="hourly-list" id="hourly-list"></div>
+        </article>
+
+        <article class="weekly-card panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PLAN AHEAD</p>
+              <h2>7-day forecast</h2>
+            </div>
+            <span class="section-note">This week</span>
+          </div>
+          <div class="weekly-list" id="weekly-list"></div>
+        </article>
+      </section>
+      <footer class="page-footer">
+        <span>Made for brighter days <span class="footer-sparkle" aria-hidden="true">✦</span></span>
+        <span class="footer-source">Thoughtfully forecast with <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
