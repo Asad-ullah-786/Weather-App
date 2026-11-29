@@ -1767,6 +1767,20 @@ body[data-weather="fog"]::before {
   animation-delay: 1.4s;
 }
 
+.scene-rain,
+.scene-lightning,
+.scene-snow,
+.scene-fog {
+  display: none;
+}
+
+.scene-rain i,
+.scene-snow i,
+.scene-fog i,
+.scene-lightning {
+  animation: none;
+}
+
 .scene-sparkles {
   z-index: 5;
   inset: 0;
@@ -1817,10 +1831,13 @@ body[data-weather="storm"] .scene-rain {
 body[data-weather="rain"] .scene-rain i,
 body[data-weather="storm"] .scene-rain i {
   opacity: 0.9;
+  animation: rain-fall 900ms ease-in infinite;
 }
 
 body[data-weather="storm"] .scene-lightning {
+  display: block;
   opacity: 1;
+  animation: lightning-flash 3.8s linear infinite;
 }
 
 body[data-weather="snow"] .scene-snow {
@@ -1829,6 +1846,7 @@ body[data-weather="snow"] .scene-snow {
 
 body[data-weather="snow"] .scene-snow i {
   opacity: 0.95;
+  animation: snow-drift 2.8s ease-in-out infinite;
 }
 
 body[data-weather="fog"] .scene-fog {
@@ -1837,6 +1855,7 @@ body[data-weather="fog"] .scene-fog {
 
 body[data-weather="fog"] .scene-fog i {
   opacity: 0.85;
+  animation: fog-drift 3.4s ease-in-out infinite;
 }
 
 body[data-period="night"][data-weather="clear"] .scene-sun {
